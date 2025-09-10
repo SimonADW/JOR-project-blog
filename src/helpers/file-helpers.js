@@ -22,7 +22,7 @@ export async function getBlogPostList() {
 
   return blogPosts.sort((p1, p2) =>
     p1.publishedOn < p2.publishedOn ? 1 : -1
-  );
+);
 }
 
 export async function loadBlogPost(slug) {
