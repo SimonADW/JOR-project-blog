@@ -1,3 +1,4 @@
+'use client'
 import React from 'react';
 import clsx from 'clsx';
 import {
@@ -5,7 +6,7 @@ import {
   Pause,
   RotateCcw,
 } from 'react-feather';
-
+import { LayoutGroup, motion } from 'framer-motion';
 import Card from '@/components/Card';
 import VisuallyHidden from '@/components/VisuallyHidden';
 
@@ -18,12 +19,33 @@ const COLORS = [
 ];
 
 function CircularColorsDemo() {
-  // TODO: This value should increase by 1 every second:
-  const timeElapsed = 0;
+  const [timeElapsed, setTimeElapsed] = React.useState(0)
+  const [isPaused, setIsPaused] = React.useState(true);
 
-  // TODO: This value should cycle through the colors in the
+  // Increase timeElapsed by 1 every second:  
+  let interval;
+  React.useEffect(() => {
+    if (isPaused) return;
+    interval = setInterval(() => {
+      setTimeElapsed((prev) => prev + 1)
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isPaused])
+
+  // Toggle isLoading state
+  const handlePause = () => {
+    setIsPaused((prev) => !prev);
+  }
+
+  // Pause and reset to 0
+  const handleReset = () => {
+    setIsPaused(true);
+    setTimeElapsed(0);
+  }
+
+
   // COLORS array:
-  const selectedColor = COLORS[0];
+  const selectedColor = COLORS[timeElapsed % COLORS.length];
 
   return (
     <Card as="section" className={styles.wrapper}>
@@ -34,21 +56,24 @@ function CircularColorsDemo() {
 
           return (
             <li
+              layout="true"
               className={styles.color}
               key={index}
             >
               {isSelected && (
-                <div
+                <motion.div
+                  layoutId={"color-box-border"}
                   className={
                     styles.selectedColorOutline
                   }
                 />
               )}
               <div
+
                 className={clsx(
                   styles.colorBox,
                   isSelected &&
-                    styles.selectedColorBox
+                  styles.selectedColorBox
                 )}
                 style={{
                   backgroundColor: color.value,
@@ -70,11 +95,20 @@ function CircularColorsDemo() {
         </dl>
         <div className={styles.actions}>
           <button>
-            <Play />
-            <VisuallyHidden>Play</VisuallyHidden>
+            {isPaused ? (
+              <>
+                <Play onClick={handlePause} />
+                <VisuallyHidden>Play</VisuallyHidden>
+              </>
+            ) : (
+              <>
+                <Pause onClick={handlePause} />
+                <VisuallyHidden>Pause</VisuallyHidden>
+              </>
+            )}
           </button>
           <button>
-            <RotateCcw />
+            <RotateCcw onClick={handleReset} />
             <VisuallyHidden>Reset</VisuallyHidden>
           </button>
         </div>

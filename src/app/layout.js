@@ -1,4 +1,5 @@
 import React from 'react';
+import { cookies } from 'next/headers';
 import {
   Work_Sans,
   Spline_Sans_Mono,
@@ -25,9 +26,11 @@ const monoFont = Spline_Sans_Mono({
   variable: '--font-family-mono',
 });
 
-function RootLayout({ children }) {
+async function RootLayout({ children }) {
+  const storedTheme = (await cookies()).get('color-theme');
+  const theme = storedTheme?.value || 'light';
+  const themeColors = theme === 'light' ? LIGHT_TOKENS : DARK_TOKENS;
   // TODO: Dynamic theme depending on user preference
-  const theme = 'light';
 
   return (
     <RespectMotionPreferences>
@@ -35,7 +38,7 @@ function RootLayout({ children }) {
         lang="en"
         className={clsx(mainFont.variable, monoFont.variable)}
         data-color-theme={theme}
-        style={theme === 'light' ? LIGHT_TOKENS : DARK_TOKENS}
+        style={themeColors}
       >
         <body>
           <Header theme={theme} />

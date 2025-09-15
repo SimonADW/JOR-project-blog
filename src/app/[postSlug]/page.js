@@ -6,6 +6,7 @@ import styles from './postSlug.module.css';
 import { loadBlogPost } from '@/helpers/file-helpers';
 import CodeSnippet from '@/components/CodeSnippet';
 const DivisionGroupsDemo = React.lazy(() => import('@/components/DivisionGroupsDemo'));
+const CircularColorsDemo = React.lazy(()=> import('@/components/CircularColorsDemo'));
 
 export const getPostInfo = React.cache(
   async (slug) => await loadBlogPost(slug)
@@ -39,7 +40,8 @@ async function BlogPost({ params }) {
           source={currentPost.content}
           components={{
             pre: CodeSnippet,
-            DivisionGroupsDemo: DivisionGroupsDemo
+            DivisionGroupsDemo,
+            CircularColorsDemo
           }} />
       </div>
     </article>
