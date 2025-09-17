@@ -29,8 +29,7 @@ const monoFont = Spline_Sans_Mono({
 async function RootLayout({ children }) {
   const storedTheme = (await cookies()).get('color-theme');
   const theme = storedTheme?.value || 'light';
-  const themeColors = theme === 'light' ? LIGHT_TOKENS : DARK_TOKENS;
-  // TODO: Dynamic theme depending on user preference
+  const themeColors = theme === 'light' ? LIGHT_TOKENS : DARK_TOKENS;  
 
   return (
     <RespectMotionPreferences>
