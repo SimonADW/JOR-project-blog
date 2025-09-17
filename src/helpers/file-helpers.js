@@ -33,8 +33,8 @@ export async function loadBlogPost(slug) {
     rawContent = await readFile(
       `/content/${slug}.mdx`
     );
-  } catch {
-    notFound();
+  } catch(err) {
+    return null;
   }
 
   

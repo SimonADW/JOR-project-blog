@@ -1,13 +1,13 @@
 import React from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import BlogHero from '@/components/BlogHero';
-
 import styles from './postSlug.module.css';
 import { loadBlogPost } from '@/helpers/file-helpers';
 import CodeSnippet from '@/components/CodeSnippet';
+import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
-const DivisionGroupsDemo = React.lazy(() => import('@/components/DivisionGroupsDemo'));
-const CircularColorsDemo = React.lazy(()=> import('@/components/CircularColorsDemo'));
+const DivisionGroupsDemo = dynamic(() => import('@/components/DivisionGroupsDemo'));
+const CircularColorsDemo = dynamic(()=> import('@/components/CircularColorsDemo'));
 
 export const getPostInfo = React.cache(
   async (slug) => await loadBlogPost(slug)
@@ -16,6 +16,7 @@ export const getPostInfo = React.cache(
 // Export metadata
 export const generateMetadata = async ({ params }) => {
   const currentPost = await getPostInfo(params.postSlug);
+  if(!currentPost) notFound();
   const { frontmatter } = currentPost;
 
   return {

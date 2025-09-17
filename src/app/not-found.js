@@ -11,13 +11,11 @@ export function generateMetadata() {
 
 function notFound() {
 	return (
-		<main className={style.notFoundMain}>
-			<div>
-				<h1>Four `o four! - Page not found 😱</h1>
-				<p>Sorry, nothing here</p>
+		<div className={style.notFoundWrapper}>
+			<h1>Four `o four! - Page not found 😱</h1>
+			<p>Sorry, nothing here</p>
 
-			</div>
-		</main>
+		</div>
 	)
 }
 
