@@ -5,6 +5,7 @@ import BlogHero from '@/components/BlogHero';
 import styles from './postSlug.module.css';
 import { loadBlogPost } from '@/helpers/file-helpers';
 import CodeSnippet from '@/components/CodeSnippet';
+import { notFound } from 'next/navigation';
 const DivisionGroupsDemo = React.lazy(() => import('@/components/DivisionGroupsDemo'));
 const CircularColorsDemo = React.lazy(()=> import('@/components/CircularColorsDemo'));
 
@@ -27,7 +28,7 @@ async function BlogPost({ params }) {
   // Get content from slug and destructure frontmatter
   const { postSlug } = params;
   const currentPost = await getPostInfo(postSlug);
-  const { frontmatter } = currentPost;
+  const { frontmatter } = currentPost;  
 
   return (
     <article className={styles.wrapper}>

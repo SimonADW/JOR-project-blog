@@ -1,6 +1,7 @@
 import fs from 'fs/promises';
 import path from 'path';
 import matter from 'gray-matter';
+import { notFound } from 'next/navigation';
 
 export async function getBlogPostList() {
   const fileNames = await readDirectory('/content');
@@ -26,9 +27,17 @@ export async function getBlogPostList() {
 }
 
 export async function loadBlogPost(slug) {
-  const rawContent = await readFile(
-    `/content/${slug}.mdx`
-  );
+  // Get current blogpost or call notFound()
+  let rawContent;
+  try {
+    rawContent = await readFile(
+      `/content/${slug}.mdx`
+    );
+  } catch {
+    notFound();
+  }
+
+  
 
   const { data: frontmatter, content } =
     matter(rawContent);

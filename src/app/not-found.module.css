@@ -1,0 +1,7 @@
+.notFoundMain {
+	padding: 4rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 1080px;
+}
